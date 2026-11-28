@@ -31,7 +31,7 @@ for (const [key, file, alt] of [
 ]) media[key] = await ensure('media', { alt, generated: true, credit: 'Художественная визуализация проекта' }, path.resolve('src/assets/generated', file))
 const directionIDs: Record<string, any> = {}
 for (const [order, direction] of services.categories.entries()) {
-  directionIDs[direction.id] = (await ensure('directions', { key: direction.id, title: direction.title, description: direction.description, note: direction.description, image: media[direction.id]?.id, showOnHome: direction.id !== 'therapy', order })).id
+  directionIDs[direction.id] = (await ensure('directions', { key: direction.id, title: direction.title, description: direction.description, note: direction.description, image: media[direction.id]?.id, showOnHome: Boolean(media[direction.id]), order })).id
 }
 const doctorIDs: Record<string, any> = {}
 for (const [order, doctor] of specialists.doctors.entries()) doctorIDs[doctor.id] = (await ensure('specialists', { ...doctor, id: undefined, key: doctor.id, photo: media[doctor.image].id, directions: [directionIDs[doctor.direction]], education: doctor.education.map(row), topics: doctor.topics.map(row), accreditation: doctor.accreditation.map(row), showOnHome: true, available: true, order })).id

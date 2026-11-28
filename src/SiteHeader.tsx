@@ -5,6 +5,7 @@ import { pageLocation } from './content'
 import { specialistsHref } from './specialist-links'
 import { servicesHref } from './services-links'
 import { cmsEnabled, siteContent } from './content'
+import AccessibilityTools from './AccessibilityTools'
 
 export default function SiteHeader({ home = '' }: { home?: string }) {
   const clinic = getClinic()
@@ -47,7 +48,7 @@ export default function SiteHeader({ home = '' }: { home?: string }) {
     }
   }, [menuOpen])
 
-  return <header ref={root} className="site-header">
+  return <><AccessibilityTools /><header ref={root} className="site-header">
       <div className="nav-bar">
         <a href={home + '#main'} className="brand" aria-label="Клиника семейной медицины, на главную">
           <span className="brand-symbol"><img src={asset('logo-small.webp')} alt="КСМ" width={156} height={156} /></span>
@@ -57,5 +58,5 @@ export default function SiteHeader({ home = '' }: { home?: string }) {
         <div className="nav-actions"><a className="nav-phone" href={clinic.phoneHref}>{clinic.phone}</a><a className="button button-primary button-small" href={home + '#contact'}>Первый приём <ArrowUpRight /></a><button ref={menuButton} className="menu-toggle icon-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="mobile-nav" aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'}>{menuOpen ? <X /> : <List />}</button></div>
       </div>
       {menuOpen && <nav ref={mobileNav} id="mobile-nav" className="mobile-nav" aria-label="Мобильная навигация">{nav.map(([href, label]) => <a key={href} aria-current={isCurrent(href) ? 'page' : undefined} href={href} onClick={() => setMenuOpen(false)}>{label}<ArrowUpRight /></a>)}<a href={clinic.phoneHref}>{clinic.phone}<Phone /></a></nav>}
-    </header>
+    </header></>
 }

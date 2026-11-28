@@ -5,12 +5,22 @@ import { getDirections } from './data'
 import { categoryHref } from './services-links'
 import { media } from './media'
 import type { MediaSlot } from './media'
+import { useAccessibility } from './accessibility'
 
 // Arc/rotation vocabulary adapted from the user's DENTIS fan-carousel.js.
 // No cloned focus targets, autoplay, perpetual frame loop, or hidden unique copy.
 export default function DirectionFan() {
+  const { enabled: accessible } = useAccessibility()
   const directions = getDirections()
   if (!directions.length) return null
+  if (accessible) return <section id="directions" className="container section reading-directions">
+    <h2>Направления клиники</h2>
+    <ul>{directions.map(direction => <li key={direction.id}>
+      <h3>{direction.name}</h3>
+      <p>{direction.detail}</p>
+      <a className="text-link" href={categoryHref(direction.id)}>Услуги и цены: {direction.name}<ArrowUpRight aria-hidden="true" /></a>
+    </li>)}</ul>
+  </section>
   return <DirectionFanContent />
 }
 function DirectionFanContent() {

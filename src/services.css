@@ -25,7 +25,8 @@
 .svc-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .svc-catalog-layout { display: grid; grid-template-columns: 254px minmax(0,1fr); gap: 40px; align-items: start; }
 .svc-sidebar { position: sticky; top: 110px; }
-.svc-categories { display: grid; gap: 5px; }
+.svc-categories { display: grid; gap: 5px; max-height: calc(100dvh - 150px); overflow-y: auto; }
+.svc-mobile-category { display: none; }
 .svc-categories button { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; padding: 14px 16px; min-height: 50px; border-radius: 13px; background: transparent; font-size: 13px; font-weight: 650; }
 .svc-categories button span { font-size: 11px; font-variant-numeric: tabular-nums; }
 .svc-categories button[aria-pressed=true] { background: var(--forest); color: white; }
@@ -115,7 +116,10 @@
   .svc-search input { font-size: 16px; }
   .svc-catalog-layout { grid-template-columns: 1fr; gap: 24px; }
   .svc-sidebar { position: static; min-width: 0; }
-  .svc-categories { display: flex; gap: 6px; overflow-x: auto; padding: 5px 4px 12px; margin-inline: -4px; }
+  .svc-categories { display: none; }
+  .svc-mobile-category { display: grid; gap: 8px; margin-bottom: 24px; }
+  .svc-mobile-category label { font-size: 13px; color: var(--muted); }
+  .svc-mobile-category select { width: 100%; min-width: 0; min-height: 52px; padding: 12px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); color: var(--ink); font: inherit; font-size: 1rem; }
   .svc-categories button { flex: 0 0 auto; border: 1px solid var(--line); border-radius: 30px; padding: 10px 14px; min-height: 44px; font-size: 12px; }
   .svc-sidebar-note { display: none; }
   .svc-results-heading { margin-top: 0; }

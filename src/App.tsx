@@ -12,10 +12,12 @@ import { specialistHref, specialistsHref } from './specialist-links'
 import { media } from './media'
 import { siteContent } from './content'
 import './public-content.css'
+import { useAccessibility } from './accessibility'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function App() {
+  const { enabled: accessible } = useAccessibility()
   const clinic = getClinic(), prices = getPrices(), specialists = getSpecialists()
   const content = siteContent()
   const h = content?.homepage
@@ -23,6 +25,7 @@ export default function App() {
   const activeOffers = content?.promotions.filter(p => p.active) || []
   const root = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
+    if (accessible) return
     const media = gsap.matchMedia()
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const context = gsap.context(() => {
@@ -45,7 +48,7 @@ export default function App() {
     })
     if (root.current) observer.observe(root.current)
     return () => { observer.disconnect(); cancelAnimationFrame(frame); media.revert() }
-  }, [])
+  }, [accessible])
 
   return <div ref={root}>
     <a href="#main" className="skip-link">Перейти к содержимому</a>
