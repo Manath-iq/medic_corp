@@ -2,7 +2,7 @@
   "doctors": [
     {
       "id": "ilchenko-maria-vladimirovna", "name": "Ильченко", "given": "Мария Владимировна",
-      "role": "Главный врач, врач акушер-гинеколог, клинический психолог", "detail": "", "image": "ilchenko-uniform.webp", "direction": "gynecology", "showDetail": false,
+      "role": "Главный врач, врач акушер-гинеколог, клинический психолог", "detail": "", "image": "ilchenko-studio.webp", "direction": "gynecology", "showDetail": false,
       "topics": ["Консультация акушера-гинеколога", "Вопросы организации медицинской помощи"],
       "education": ["1988 · 2-й Московский государственный медицинский институт им. Н. И. Пирогова, лечебное дело", "1989 · Окончание интернатуры по акушерству и гинекологии, Читинский государственный медицинский институт", "1993–1995 · Ординатура по акушерству и гинекологии, Казанский институт усовершенствования врачей", "2022 · Повышение квалификации по экспертизе временной нетрудоспособности", "2022 · Повышение квалификации по организации здравоохранения и общественного здоровья", "2022, 2026 · Повышение квалификации по акушерству и гинекологии"],
       "accreditation": ["Организация здравоохранения и общественного здоровья · до 2027 года", "Акушерство и гинекология · до 2027 года"]
@@ -16,14 +16,14 @@
     },
     {
       "id": "starykh-olga-nikolaevna", "name": "Старых", "given": "Ольга Николаевна",
-      "role": "Медицинская сестра", "detail": "", "image": "starykh-uniform.webp", "direction": "nursing", "showDetail": false,
+      "role": "Медицинская сестра", "detail": "", "image": "starykh-studio.webp", "direction": "nursing", "showDetail": false,
       "topics": ["Сестринская помощь по назначению врача"],
       "education": ["1986 · Орловское медицинское училище, фельдшер", "2023 · Повышение квалификации по сестринскому делу", "2026 · Повышение квалификации по эпидемиологии и профилактике ИСМП", "2026 · Повышение квалификации по сестринскому делу в хирургии"],
       "accreditation": ["Сестринское дело · до 2027 года"]
     },
     {
       "id": "smekalina-nurdida-ildarovna", "name": "Смекалина", "given": "Нурдида Ильдаровна",
-      "role": "Медицинская сестра", "detail": "", "image": "smekalina-uniform.webp", "direction": "nursing", "showDetail": false,
+      "role": "Медицинская сестра", "detail": "", "image": "smekalina-studio.webp", "direction": "nursing", "showDetail": false,
       "topics": ["Сестринская помощь по назначению врача"],
       "education": ["2004 · Казанский базовый медицинский колледж, лечебное дело", "2023 · Профессиональная переподготовка по лечебному делу", "2020 · Профессиональная переподготовка по сестринскому делу", "2025 · Повышение квалификации по сестринской помощи гинекологическим больным", "2025 · Повышение квалификации по эпидемиологии и профилактике ИСМП"],
       "accreditation": ["Сестринская помощь гинекологическим больным · до 2030 года"]
@@ -39,7 +39,7 @@
       "id": "solovev",
       "name": "Соловьев",
       "given": "Анатолий Аркадьевич",
-      "image": "solovev-uniform.webp",
+      "image": "solovev-studio.webp",
       "role": "Акушер-гинеколог, репродуктолог, врач УЗД",
       "detail": "Заведующий отделением ВРТ",
       "url": "https://ksm-eko.ru/index.php/reproduktologi/akusher-ginekolog-reproduktolog-solovev-anatolij-arkadevich",
@@ -89,7 +89,7 @@
       "id": "motina",
       "name": "Мотина",
       "given": "Наталья Владимировна",
-      "image": "motina-uniform.webp",
+      "image": "motina-studio.webp",
       "role": "Главный эмбриолог, врач КДЛ",
       "detail": "Эмбриология",
       "url": "https://ksm-eko.ru/index.php/embriologii/glavnyj-embriolog-vrach-kdl-motina-natalya-vladimirovna",
@@ -117,7 +117,7 @@
       "id": "zhiryaeva",
       "name": "Жиряева",
       "given": "Елена Андреевна",
-      "image": "zhiryaeva-uniform.webp",
+      "image": "zhiryaeva-studio.webp",
       "role": "Ведущий эмбриолог",
       "detail": "Эмбриология",
       "url": "https://ksm-eko.ru/index.php/embriologii/zhiryaeva-elena-andreevna-vedushchij-embriolog",
@@ -144,7 +144,7 @@
     {
       "id": "kadyrova-alsu-usmanovna",
       "name": "Кадырова", "given": "Алсу Усмановна",
-      "image": "kadyrova-uniform.webp", "role": "Главная медицинская сестра",
+      "image": "kadyrova-studio.webp", "role": "Главная медицинская сестра",
       "detail": "Сестринская служба", "showDetail": false, "direction": "nursing",
       "url": "https://ksm-eko.ru/index.php/personal/bylinkina-yuliya",
       "topics": ["Вопросы организации сестринской помощи"],
@@ -174,7 +174,7 @@
     {
       "id": "ibragimova-saida-mirsaetovna",
       "name": "Ибрагимова", "given": "Саида Мирсаетовна",
-      "image": "ibragimova-uniform.webp", "role": "Медицинская сестра",
+      "image": "ibragimova-studio.webp", "role": "Медицинская сестра",
       "detail": "Процедурный кабинет", "showDetail": false, "direction": "nursing",
       "url": "https://ksm-eko.ru/index.php/personal/ibragimova-saida-mirsaetovna",
       "topics": ["Процедурная сестринская помощь по назначению врача"],

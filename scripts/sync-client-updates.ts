@@ -85,11 +85,15 @@ try {
     let photo = existing?.photo
     if (doctor.image && apply) {
       const oldPhoto = photo ? await payload.findByID({ collection: 'media', id: photo, depth: 0, req }) : null
-      const sourceName = doctor.image.replace('-uniform', '')
-      if (!oldPhoto || [sourceName, doctor.image, `${doctor.id}.jpg`].includes(oldPhoto.filename)) {
-        const alt = `${doctor.name} ${doctor.given} · единый фон`
-        const found = (await payload.find({ collection: 'media', where: { alt: { equals: alt } }, limit: 1, req })).docs[0]
-        const media = found || await payload.create({ collection: 'media', data: { alt, credit: 'Фотография клиники; фон обработан локально, внешность сохранена', generated: false }, filePath: path.resolve('public/assets/clinic', doctor.image), req })
+      const studioPortrait = doctor.image.endsWith('-studio.webp')
+      const sourceName = doctor.image.replace(/-(uniform|studio)\.webp$/, '.webp')
+      const previousName = doctor.image.replace(/-studio\.webp$/, '-uniform.webp')
+      if (!oldPhoto || [sourceName, previousName, doctor.image, `${doctor.id}.jpg`].includes(oldPhoto.filename)) {
+        const alt = `${doctor.name} ${doctor.given} · ${studioPortrait ? 'студийный фон' : 'единый фон'}`
+        const credit = studioPortrait ? 'Фотография клиники. Фон обработан с помощью ИИ.' : 'Фотография клиники; фон обработан локально, внешность сохранена'
+        const where = studioPortrait ? { or: [{ filename: { equals: doctor.image } }, { alt: { equals: alt } }] } : { alt: { equals: alt } }
+        const found = (await payload.find({ collection: 'media', where, limit: 1, req })).docs[0]
+        const media = found || await payload.create({ collection: 'media', data: { alt, credit, generated: false }, filePath: path.resolve('public/assets/clinic', doctor.image), req })
         photo = media.id
       } else skipped.push(`Editor photo preserved: ${doctor.id}`)
     }

@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { randomBytes } from 'node:crypto'
 import { getPayload, createLocalReq } from 'payload'
 
-const directory = fs.mkdtempSync(path.resolve(process.env.TMPDIR || '/private/var/folders/3z/v8232dhd2413k9_l57gry83m0000gn/T/opencode', 'clinic-cms-test-'))
+const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'clinic-cms-test-'))
 process.env.PAYLOAD_SECRET = randomBytes(48).toString('hex')
 process.env.DATABASE_URL = `file:${directory}/test.db`
 process.env.CMS_STORAGE_ROOT = directory
