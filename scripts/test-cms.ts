@@ -45,6 +45,10 @@ try {
   }
   const current = async () => (await (await snapshot()).json()) as any
   check('Связанные врач, услуга и цена доступны на сайте', (await current()).services[0].price.amount === 4500 && (await current()).services[0].doctorIds[0] === 'test-doctor')
+  if (process.env.CMS_TEST_SNAPSHOT) {
+    fs.mkdirSync(path.dirname(process.env.CMS_TEST_SNAPSHOT), { recursive: true })
+    fs.writeFileSync(process.env.CMS_TEST_SNAPSHOT, JSON.stringify(await current()))
+  }
   await payload.update({ collection: 'prices', id: price.id, data: { amount: 5100, _status: 'draft' }, draft: true, ...write })
   check('Черновая правка не меняет опубликованную цену', (await current()).services[0].price.amount === 4500)
   const previewResponse = await snapshot(true, true)
@@ -111,12 +115,15 @@ try {
   const fileB = path.resolve('public/documents/prava-i-obazonosti-2021.pdf')
   const document = await payload.create({ collection: 'documents', filePath: fileA, data: { key: 'test-document', title: 'Документ', _status: 'published' }, ...write })
   const firstFilename = document.filename
-  const docRequest = async () => {
+  const docRequest = async (method = 'GET') => {
     const req = await createLocalReq({}, payload)
+    Object.defineProperty(req, 'method', { value: method })
     req.routeParams = { key: 'test-document' }
     return currentDocument(req)
   }
   check('Опубликованный файл доступен по постоянной ссылке', Buffer.from(await (await docRequest()).arrayBuffer()).equals(fs.readFileSync(fileA)))
+  const head = await docRequest('HEAD')
+  check('HEAD документа возвращает заголовки без тела', head.status === 200 && head.headers.get('content-length') === String(fs.statSync(fileA).size) && (await head.text()) === '')
   await payload.update({ collection: 'documents', id: document.id, filePath: fileB, data: { title: 'Документ, новая версия', _status: 'published' }, ...write })
   check('Замена файла обновляет ту же постоянную ссылку', Buffer.from(await (await docRequest()).arrayBuffer()).equals(fs.readFileSync(fileB)))
   const fileVersions = await payload.findVersions({ collection: 'documents', where: { parent: { equals: document.id } }, ...write })
@@ -124,6 +131,7 @@ try {
   check('Откат документа восстанавливает сами PDF-байты', Buffer.from(await (await docRequest()).arrayBuffer()).equals(fs.readFileSync(fileA)))
   await payload.update({ collection: 'documents', id: document.id, data: { _status: 'draft' }, ...write })
   check('Снятый документ не доступен по постоянной ссылке', (await docRequest()).status === 404)
+  check('HEAD не раскрывает снятый документ', (await docRequest('HEAD')).status === 404)
   const oldFileReq = await createLocalReq({}, payload)
   oldFileReq.routeParams = { filename: firstFilename }
   check('Снятый документ закрыт и по прямому адресу файла', (await documentFile(oldFileReq)).status === 404)

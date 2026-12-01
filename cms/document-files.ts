@@ -36,7 +36,7 @@ export async function documentFile(req: PayloadRequest) {
     const bytes = await fs.readFile(archive).catch(error => { if (error.code === 'ENOENT') return fs.readFile(current); throw error })
     const ext = path.extname(filename).toLowerCase()
     const type = ext === '.pdf' ? 'application/pdf' : ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg'
-    return new Response(bytes, { headers: { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff', 'Content-Disposition': `inline; filename*=UTF-8''${encodeURIComponent(filename)}`, 'Cache-Control': 'private, no-store' } })
+    return new Response(req.method === 'HEAD' ? null : bytes, { headers: { 'Content-Type': type, 'Content-Length': String(bytes.byteLength), 'X-Content-Type-Options': 'nosniff', 'Content-Disposition': `inline; filename*=UTF-8''${encodeURIComponent(filename)}`, 'Cache-Control': 'private, no-store' } })
   } catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return new Response('Not found', { status: 404 }); throw error }
 }
 

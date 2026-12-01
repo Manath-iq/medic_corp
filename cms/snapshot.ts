@@ -16,13 +16,14 @@ export async function publicSnapshot(req: PayloadRequest) {
   if (preview && !req.user) return Response.json({ error: 'Для предпросмотра войдите в админку.' }, { status: 401 })
   const names = ['directions', 'specialists', 'services', 'prices', 'news', 'promotions', 'documents', 'pages', 'faq', 'reviews'] as const
   const results = await Promise.all(names.map(collection => req.payload.find({
-    collection, pagination: false, depth: 2, draft: preview,
+    collection, pagination: false, depth: 1, draft: preview,
     where: preview ? {} : { _status: { equals: 'published' } },
     sort: collection === 'news' ? '-publishedAt' : 'order',
     overrideAccess: false, req,
   })))
   const records = Object.fromEntries(names.map((name, index) => [name, results[index].docs])) as unknown as Record<typeof names[number], Doc[]>
-  const lookup = (name: typeof names[number], value: any) => records[name].find(record => record.id === id(value))
+  const indexes = Object.fromEntries(names.map(name => [name, new Map(records[name].map(record => [record.id, record]))])) as Record<typeof names[number], Map<unknown, Doc>>
+  const lookup = (name: typeof names[number], value: any) => indexes[name].get(id(value))
   const [rawClinic, rawHome] = await Promise.all(['clinic', 'homepage'].map(slug => req.payload.findGlobal({ slug, depth: 2, draft: preview, overrideAccess: true, req })))
   const c: Doc = preview || rawClinic._status === 'published' ? rawClinic : {}
   const h: Doc = preview || rawHome._status === 'published' ? rawHome : {}

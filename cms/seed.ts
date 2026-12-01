@@ -24,7 +24,7 @@ async function ensure(collection: string, data: Record<string, any>, filePath?: 
 }
 const row = (text: string) => ({ text })
 const media: Record<string, any> = {}
-for (const doctor of specialists.doctors) media[doctor.image] = await ensure('media', { alt: `${doctor.name} ${doctor.given}`, credit: 'Материалы клиники' }, path.resolve('public/assets/clinic', doctor.image))
+for (const doctor of specialists.doctors.filter(doctor => doctor.image)) media[doctor.image] = await ensure('media', { alt: `${doctor.name} ${doctor.given}`, credit: 'Материалы клиники' }, path.resolve('public/assets/clinic', doctor.image))
 for (const [key, file, alt] of [
   ['hero', 'hero-lab.webp', 'Художественная визуализация лабораторного натюрморта'],
   ...['reproduction', 'gynecology', 'embryology', 'diagnostics', 'genetics', 'andrology'].map(key => [key, `direction-${key}.webp`, services.categories.find(x => x.id === key)?.title || key]),
@@ -34,7 +34,8 @@ for (const [order, direction] of services.categories.entries()) {
   directionIDs[direction.id] = (await ensure('directions', { key: direction.id, title: direction.title, description: direction.description, note: direction.description, image: media[direction.id]?.id, showOnHome: Boolean(media[direction.id]), order })).id
 }
 const doctorIDs: Record<string, any> = {}
-for (const [order, doctor] of specialists.doctors.entries()) doctorIDs[doctor.id] = (await ensure('specialists', { ...doctor, id: undefined, key: doctor.id, photo: media[doctor.image].id, directions: [directionIDs[doctor.direction]], education: doctor.education.map(row), topics: doctor.topics.map(row), accreditation: doctor.accreditation.map(row), showOnHome: true, available: true, order })).id
+for (const direction of specialists.directions.filter(d => !directionIDs[d.id])) directionIDs[direction.id] = (await ensure('directions', { key: direction.id, title: direction.label, showOnHome: false })).id
+for (const [order, doctor] of specialists.doctors.entries()) doctorIDs[doctor.id] = (await ensure('specialists', { ...doctor, id: undefined, key: doctor.id, photo: media[doctor.image]?.id, directions: [directionIDs[doctor.direction]], education: doctor.education.map(row), topics: doctor.topics.map(row), accreditation: doctor.accreditation.map(row), showOnHome: !['nursing', 'oms'].includes(doctor.direction), available: !['nursing', 'oms'].includes(doctor.direction), order })).id
 for (const [order, service] of services.services.entries()) {
   const price = await ensure('prices', { key: service.id, title: service.title, sourceCode: service.sourceCode, ...service.price, effectiveAt: '2026-11-17T09:00:00.000Z', order })
   await ensure('services', { key: service.id, title: service.title, summary: service.summary, description: service.description, direction: directionIDs[service.categoryId], includes: service.includes.map(row), preparation: service.preparation, doctors: service.doctorIds.map(id => doctorIDs[id]), prices: [price.id], showOnHome: ['reproductologist-first', 'reproductologist-follow-up', 'embryologist', 'urologist-first', 'therapist-first'].includes(service.id), order })

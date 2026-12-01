@@ -77,7 +77,18 @@ svg { flex-shrink: 0; }
 .mobile-nav { overflow-y: auto; max-height: calc(100vh - 104px); max-height: calc(100dvh - 104px); margin-top: 12px; background: var(--surface); border-radius: 24px; padding: 16px 24px; box-shadow: var(--shadow-card); }
 .mobile-nav a { display: flex; align-items: center; justify-content: space-between; min-height: 54px; border-bottom: 1px solid var(--line); font-size: 16px; }
 .mobile-nav a:last-child { border: 0; }
-@media (min-width:951px) { .mobile-nav { display: none; } }
+@media (min-width:1281px) { .mobile-nav { display: none; } }
+@media (min-width:1281px) {
+  .nav-bar, .nav-actions { gap: 10px; }
+  .brand > span:last-child { display: none; }
+  .nav-phone { display: none; }
+  .desktop-nav { gap: 0; }
+}
+@media (max-width:1280px) {
+  .desktop-nav { display: none; }
+  .nav-actions { margin-left: auto; gap: 8px; }
+  .menu-toggle { display: inline-grid; }
+}
 
 /* Hero: one scientific image, one promise, no fabricated proof badges. */
 .hero { padding-top: 106px; }

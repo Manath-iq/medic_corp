@@ -3,7 +3,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { readConfig } from './config.mjs'
-import { buildBase, renderPage, robots, sitemap } from '../dist-server/entry-server.js'
+import { buildBase, renderPage, robots, sitemap, legacyRedirect } from '../dist-server/entry-server.js'
 
 const config = readConfig()
 const base = new URL(config.siteUrl).pathname
@@ -12,13 +12,20 @@ const cms = new URL(process.env.CMS_INTERNAL_URL || 'http://127.0.0.1:3001')
 const dist = path.resolve(fileURLToPath(new URL('../dist/', import.meta.url)))
 const templates = new Map(await Promise.all(['home', 'services', 'specialists', 'about', 'patients', 'oms', 'offers', 'contacts', 'news', 'pages'].map(async route => [route, await fs.readFile(path.join(dist, route === 'home' ? 'index.html' : `${route}/index.html`), 'utf8')])))
 
-async function snapshot() {
+async function fetchSnapshot() {
   // Only the anonymous published-content contract. Never forward session cookies.
   const response = await fetch(new URL('/api/site', cms), { signal: AbortSignal.timeout(15000), cache: 'no-store' })
   if (!response.ok) throw new Error(`CMS response ${response.status}`)
   const content = await response.json()
   if (content.schemaVersion !== 1 || content.preview || !content.clinic || !Array.isArray(content.services) || !Array.isArray(content.pages)) throw new Error('Invalid public CMS snapshot')
   return content
+}
+
+// Coalesce simultaneous anonymous reads without retaining stale prices/publication state.
+let pendingSnapshot
+function snapshot() {
+  pendingSnapshot ??= fetchSnapshot().finally(() => { pendingSnapshot = undefined })
+  return pendingSnapshot
 }
 
 const server = http.createServer(async (req, res) => {
@@ -30,7 +37,10 @@ const server = http.createServer(async (req, res) => {
     if (!['GET', 'HEAD'].includes(req.method)) { res.setHeader('Allow', 'GET, HEAD'); return send(405, 'Method not allowed', 'text/plain', true) }
     // Ignore Host / forwarded headers: canonical origin comes only from deployment config.
     const url = new URL(req.url, config.siteUrl)
+    const legacy = legacyRedirect(url, base)
+    if (legacy) { res.writeHead(301, { Location: legacy }); return res.end() }
     if (url.pathname === '/healthz') return send(200, 'ok', 'text/plain', true)
+    if (url.pathname === '/readyz') { await snapshot(); return send(200, 'ok', 'text/plain', true) }
     if (base === '/' && url.pathname.startsWith('/medic_corp/')) { res.writeHead(301, { Location: url.pathname.slice('/medic_corp'.length) + url.search }); return res.end() }
     if (url.pathname === '/robots.txt') return send(200, robots(config), 'text/plain; charset=utf-8')
     if (base !== '/' && url.pathname === base.slice(0, -1)) { res.writeHead(301, { Location: base + url.search }); return res.end() }

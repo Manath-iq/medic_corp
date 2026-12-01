@@ -5,7 +5,6 @@ import { yandexClinic, yandexReviews } from './yandex'
 import { safeHref, siteContent } from './content'
 
 export function ReviewsSection() {
-  const clinic = getClinic()
   const track = useRef<HTMLDivElement>(null)
   const reviews = siteContent()?.reviews ?? yandexReviews
   function move(step: number) {

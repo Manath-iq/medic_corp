@@ -9,8 +9,10 @@ import App from './App'
 import Services from './Services'
 import Specialists from './Specialists'
 import Information from './Information'
+import { contentForPage } from './page-content'
 
 export { robots, sitemap } from './seo'
+export { legacyRedirect } from './legacy-links'
 export const buildBase = import.meta.env.BASE_URL
 const requests = new AsyncLocalStorage<RenderContext>()
 configureServerContext(() => requests.getStore())
@@ -38,6 +40,6 @@ export function renderPage(content: Content, url: URL, config: SeoConfig, templa
   if (seo.missing) {
     // Keep real 404 HTML; do not let a home-page JS entry replace it after load.
     html = html.replace(/<script\b[^>]*type="module"[^>]*>[\s\S]*?<\/script>/gi, '')
-  } else html = html.replace('</body>', `<script type="application/json" id="site-content">${jsonForHtml(content)}</script></body>`)
+  } else html = html.replace('</body>', `<script type="application/json" id="site-content">${jsonForHtml(contentForPage(content, url, seo.route))}</script></body>`)
   return { status: seo.missing ? 404 : 200, html, noindex: seo.noindex }
 }

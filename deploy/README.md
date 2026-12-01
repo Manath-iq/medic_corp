@@ -50,13 +50,15 @@ copies in `dist/documents` or `dist/assets/license`.
 
 ## Backup and restore
 
-Install the included systemd service/timer. The nightly backup briefly stops CMS
-writes and captures the database, uploads, document history and runtime secret
-together. The asset server stays running, but public SSR pages and CMS requests
-may briefly return 503 while CMS is stopped. Backup archives contain secrets:
-keep permissions private and do not commit
-or publish them. Same-server backups do not protect against loss of the VPS;
-download an off-server copy and arrange ongoing external backups if needed.
+Install the included systemd service/timer. The backup uses Python 3's SQLite backup
+API without stopping CMS, then copies the immutable media and document versions
+referenced by that database snapshot. Integrity and file sizes are checked before
+archiving; runtime.env is included. The host needs Python 3 and flock. Archives
+contain secrets: keep permissions private and never commit or publish them.
+Same-server backups do not protect against loss of the VPS. The optional private
+`/opt/medic-demo/backup.env` configures an encrypted restic repository; repository
+credentials, retention and external restore testing must be configured separately.
+See `HANDOFF.ru.md` for setup and `PRELAUNCH.ru.md` for verification boundaries.
 
 For restoration, first save a backup of the current state. Stop CMS, extract a
 chosen archive into a separate directory, validate its database with SQLite

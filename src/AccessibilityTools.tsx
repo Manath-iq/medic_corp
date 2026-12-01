@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Eye, SlidersHorizontal } from '@phosphor-icons/react'
 import { defaultAccessibility, updateAccessibility, useAccessibility } from './accessibility'
 import './accessibility.css'
+import { cmsEnabled, siteContent } from './content'
 
 export default function AccessibilityTools() {
   const settings = useAccessibility()
@@ -17,6 +18,7 @@ export default function AccessibilityTools() {
   return <div className="accessibility-tools">
     <div className="reading-bar">
       <div className="reading-bar-inner">
+        {(cmsEnabled || siteContent()) && <a className="reading-search" href={`${import.meta.env.BASE_URL}pages/?page=search`} aria-label="Поиск по сайту">Поиск</a>}
         {settings.enabled && <span className="reading-label"><Eye aria-hidden="true" />Версия для слабовидящих</span>}
         <button ref={toggle} type="button" className="reading-toggle" aria-expanded={panelOpen} aria-controls="reading-settings" onClick={() => {
           if (!settings.enabled) {

@@ -20,6 +20,7 @@
     "build:production": "VITE_CMS_URL=same-origin npm run build -- --base / && VITE_CMS_URL=same-origin npm run build:ssr -- --base /",
     "test:seo": "node --import tsx scripts/test-seo.ts",
     "test:seo:browser": "node scripts/verify-seo.mjs",
+    "release:package": "node scripts/package-release.mjs",
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {

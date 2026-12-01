@@ -1,3 +1,5 @@
+import { migratedLegacyHref } from './legacy-links'
+
 export type RichNode = { type: string; text?: string; format?: number | string; tag?: string; url?: string; fields?: { url?: string; linkType?: string }; children?: RichNode[] }
 export type RichContent = { root: RichNode } | null
 export type PublicDocument = { id: string; title: string; url: string; version: string; description: string }
@@ -63,6 +65,7 @@ export async function boot(render: () => Promise<unknown>) {
 
 export function safeHref(value?: string) {
   if (!value) return undefined
+  value = migratedLegacyHref(value, import.meta.env.BASE_URL)
   // Keep CMS links portable when the demo's /medic_corp/ base moves to /.
   if (value.startsWith('/medic_corp/') && import.meta.env.BASE_URL === '/') value = value.slice('/medic_corp'.length)
   try { const url = new URL(value, pageLocation().origin); return ['http:', 'https:', 'tel:', 'mailto:'].includes(url.protocol) ? value : undefined } catch { return undefined }

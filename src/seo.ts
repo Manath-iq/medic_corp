@@ -1,4 +1,5 @@
 import type { Content } from './content'
+import { directoryTitleFor } from './site-directory'
 
 export type SeoConfig = { siteUrl: string; indexable: boolean }
 export const sections = ['services', 'specialists', 'about', 'patients', 'oms', 'offers', 'contacts', 'news'] as const
@@ -30,13 +31,14 @@ export function resolveSeo(content: Content, url: URL, config: SeoConfig) {
   const service = route === 'services' && id !== null ? content.services.find(s => s.id === id) : undefined
   const doctor = route === 'specialists' && id !== null ? content.doctors.find(d => d.id === id) : undefined
   const post = (route === 'news' || route === 'offers') && id !== null ? (route === 'news' ? content.news : content.promotions).find(p => p.id === id) : undefined
-  const page = content.pages.find(p => p.id === (route === 'pages' ? id : route))
+  const directoryTitle = route === 'pages' && id ? directoryTitleFor(id) : undefined
+  const page = content.pages.find(p => p.id === (route === 'pages' ? id : route)) || (directoryTitle ? { title: directoryTitle, lead: 'Навигация по опубликованной информации клиники.', image: '', seoTitle: '', seoDescription: '' } : undefined)
   const known = route === 'home' || sections.includes(route as typeof sections[number]) || route === 'pages'
   const missing = !known || (id !== null && !(service || doctor || post || (route === 'pages' && page))) || (route === 'pages' && !page) || (['about', 'patients', 'oms'].includes(route) && !page)
   const filtered = ['q', 'category', 'direction'].some(key => url.searchParams.has(key)) && !id
   const preview = url.searchParams.has('preview')
   const empty = !id && ((route === 'offers' && !content.promotions.some(p => p.active)) || (route === 'news' && !content.news.length))
-  const noindex = !config.indexable || missing || filtered || preview || empty
+  const noindex = !config.indexable || missing || filtered || preview || empty || (route === 'pages' && id === 'search')
   const name = missing ? 'Страница не найдена' : service?.title || (doctor && `${doctor.name} ${doctor.given}`) || post?.title || page?.title || labels[route] || content.clinic.name
   const record = service || doctor || post || page
   const title = missing ? 'Страница не найдена | КСМ' : record?.seoTitle || (route === 'home' ? 'КСМ в Казани — лечение бесплодия, ЭКО и приём специалистов' : `${name} | КСМ, Казань`)
@@ -88,7 +90,7 @@ export function seoHead(seo: ReturnType<typeof resolveSeo>) {
 
 export function sitemap(content: Content, config: SeoConfig) {
   if (!config.indexable) return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>'
-  const paths = ['', ...sections.map(s => `${s}/`),
+  const paths = ['', 'pages/?page=site-map', 'pages/?page=schedule', ...sections.map(s => `${s}/`),
     ...content.services.map(s => `services/?service=${encodeURIComponent(s.id)}`),
     ...content.doctors.map(d => `specialists/?doctor=${encodeURIComponent(d.id)}`),
     ...content.news.map(p => `news/?post=${encodeURIComponent(p.id)}`),

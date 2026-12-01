@@ -26,6 +26,21 @@ jobs:
           cache: npm
 
       - run: npm ci
+      - run: npm run test:cms
+        env:
+          CMS_TEST_SNAPSHOT: test-results/ci-public-snapshot.json
+      - run: node --import tsx scripts/test-legacy-links.ts
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 scripts/test-backup.py
+      - run: npm run build:production
+      - run: node scripts/test-server-resilience.mjs
+      - run: node scripts/test-seo-render.mjs
+        env:
+          SEO_TEST_SNAPSHOT: test-results/ci-public-snapshot.json
+      - run: npm run cms:build
+        env:
+          PAYLOAD_SECRET: ci-build-only-not-a-runtime-secret
+          CMS_URL: https://clinic.example
+          SITE_URL: https://clinic.example
       - run: npm run build
 
       - uses: actions/upload-pages-artifact@v3

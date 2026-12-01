@@ -1,4 +1,12 @@
 .info-page { padding-block: clamp(116px, 11vw, 164px) 96px; }
+.directory-content { max-width: 960px; margin-inline: auto; }
+.site-search-form { display: grid; gap: .75rem; }
+.site-search-form > div { display: flex; flex-wrap: wrap; gap: .75rem; }
+.site-search-form input[type="search"] { flex: 1 1 15rem; min-width: 0; width: 100%; min-height: 48px; padding: .8rem; border: 1px solid var(--muted); border-radius: var(--r-card); background: var(--surface); color: var(--forest); font: inherit; font-size: max(1rem, 1em); }
+.site-search-form p, .directory-results span { color: var(--muted); }
+.directory-results li { display: grid; gap: .4rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+.directory-results a { font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.directory-pagination { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; margin-top: 1.5rem; }
 .info-intro { padding-bottom: clamp(36px, 5vw, 68px); }
 .info-intro > div > a { color: var(--muted); font-size: 14px; }
 .info-intro h1 { color: var(--forest); margin: 22px 0 16px; font-size: clamp(40px, 6.4vw, 86px); line-height: 1.05; }

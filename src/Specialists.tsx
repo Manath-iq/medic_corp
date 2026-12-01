@@ -92,7 +92,7 @@ function Profile({ doctor }: { doctor: Doctor }) {
         <h1>{doctor.name}<span>{doctor.given}</span></h1>
         <p className="team-role">{doctor.role}</p>
         {doctor.showDetail && <p>{doctor.detail}</p>}
-        <div className="team-profile-actions"><a className="button team-primary" href="#appointment">Запись к специалисту <ArrowRight /></a><a className="text-link" href="#credentials">Квалификация <ArrowRight /></a></div>
+        <div className="team-profile-actions"><a className="button team-primary" href="#appointment">{doctor.available ? 'Запись к специалисту' : 'Связаться с клиникой'} <ArrowRight /></a><a className="text-link" href="#credentials">Квалификация <ArrowRight /></a></div>
       </div>
     </section>
     <div className="team-profile-grid">
@@ -107,17 +107,17 @@ function Profile({ doctor }: { doctor: Doctor }) {
           <h3>Аккредитация и допуск к работе</h3>
           {doctor.accreditation.length ? <ul className="team-credentials">{doctor.accreditation.map(item => <li key={item}>{item}</li>)}</ul> : <p>Сведения уточняются у клиники.</p>}
         </section>
-        <section className="team-panel">
+        {services.length > 0 && <section className="team-panel">
           <h2>Цена по направлениям</h2>
           <p>Стоимость по прайсу клиники. Возможность записи на конкретную услугу уточните в регистратуре.</p>
           <ul className="team-prices">{services.map(service => <li key={service.id}><div><strong><a href={serviceHref(service.id)}>{service.title}</a></strong><span>{service.summary}</span></div><b>{priceLabel(service)}</b></li>)}</ul>
           <a className="text-link" href={clinic.priceListUrl}>Цены по направлениям <ArrowUpRight /></a>
-        </section>
+        </section>}
       </div>
       <aside ref={appointment} id="appointment" tabIndex={-1} className="team-appointment" aria-labelledby="appointment-title">
-        <h2 id="appointment-title">Запись на приём</h2>
-        <p>{doctor.available ? 'Назовите имя специалиста администратору. Он подскажет доступное время и стоимость визита.' : 'Сейчас специалист не ведёт приём. Регистратура поможет выбрать другого врача.'}</p>
-        <dl><div><dt><Clock aria-hidden="true" /> График специалиста</dt><dd>{doctor.schedule ?? 'Уточните в регистратуре'}</dd></div>
+        <h2 id="appointment-title">{doctor.available ? 'Запись на приём' : 'Связь с клиникой'}</h2>
+        <p>{doctor.available ? 'Назовите имя специалиста администратору. Он подскажет доступное время и стоимость визита.' : 'Для связи с сотрудником и по организационным вопросам обратитесь в регистратуру.'}</p>
+        <dl><div><dt><Clock aria-hidden="true" /> График специалиста</dt><dd>{doctor.schedule || 'Уточните в регистратуре'}</dd></div>
           <div><dt><MapPin aria-hidden="true" /> Адрес клиники</dt><dd>{clinic.address}</dd></div></dl>
         <a className="button team-call" href={clinic.phoneHref}><Phone /> {clinic.phone}</a>
         <a className="team-directions" href={home + '#location'}>Как добраться <ArrowUpRight /></a>

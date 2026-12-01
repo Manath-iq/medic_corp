@@ -77,7 +77,7 @@ function Directory() {
   return <>
     <a className="svc-back" href={home}><ArrowLeft /> На главную</a>
     <section className="svc-hero">
-      <div className="svc-hero-copy"><span className="svc-small">Клиника семейной медицины</span><h1>Забота о здоровье.<br />С понятного шага.</h1><p>Консультации, обследования и репродуктивные программы. Найдите услугу и узнайте, что входит в приём.</p><a href="#catalog" className="button svc-call">Выбрать услугу <ArrowRight /></a></div>
+      <div className="svc-hero-copy"><span className="svc-small">Клиника семейной медицины</span><h1>Забота о здоровье<br />С понятного шага</h1><p>Консультации, обследования и репродуктивные программы. Найдите услугу и узнайте, что входит в приём.</p><a href="#catalog" className="button svc-call">Выбрать услугу <ArrowRight /></a></div>
       <figure><img src={asset('diagnostics.webp')} alt="Диагностическое оборудование из материалов клиники" width={640} height={480} /><figcaption>Услуги и цены <span>КСМ · Казань</span></figcaption></figure>
     </section>
     <section id="catalog" className="svc-catalog" aria-labelledby="catalog-title">

@@ -5,5 +5,7 @@ After=docker.service
 
 [Service]
 Type=oneshot
+UMask=0077
+EnvironmentFile=-/opt/medic-demo/backup.env
 ExecStart=/bin/sh /opt/medic-demo/app/deploy/backup.sh
 TimeoutStartSec=10min
