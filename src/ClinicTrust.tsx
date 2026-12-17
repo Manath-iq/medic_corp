@@ -50,7 +50,7 @@ export function LocationSection() {
   return <section id="location" className="location-section section container" aria-labelledby="location-title">
     <div className="location-layout" data-reveal>
       <div className="location-copy">
-        <h2 id="location-title">Как добраться<br />до клиники.</h2>
+        <h2 id="location-title">Как добраться<br />до клиники</h2>
         <div className="location-address"><MapPin aria-hidden="true" /><div><p>{clinic.address}</p><span>На Яндекс Картах — {location.mapAddress}.</span></div></div>
         <p className="location-help">{clinic.hours}{clinic.holidayHours && <><br />{clinic.holidayHours}</>}</p>
         <div className="location-actions"><a className="button button-primary" href={safeHref(location.routeUrl)} target="_blank" rel="noreferrer">Построить маршрут <NavigationArrow /></a><a className="text-link" href={clinic.phoneHref}>Позвонить в клинику <ArrowUpRight /></a></div>

@@ -1,5 +1,33 @@
 # Передача сайта и перенос на сервер заказчика
 
+## Правки Telegram — 16 декабря 2026
+
+На clinic.manath.site опубликованы порядок Ильченко / Соловьев / Капицкая / Мотина
+и приём граждан Ильченко во вторник и пятницу 12:00–14:00. Site/web пересобраны,
+CMS обновлена транзакцией только для about, повторный preview пустой.
+Публичный browser-check 390/1440 прошёл; прочие данные API сохранены.
+Фото пока прежние: генератор отклонил дорисовку из-за нулевого лимита.
+Резерв: /opt/medic-demo/backups/20261216T181549Z.tar.gz; исходники и API-снимки:
+/opt/medic-demo/backups/review-20261216/. Образы отката site/web: pre-review-20261216.
+Подробности: docs/22-telegram-review.md.
+
+## Правки WhatsApp — 14 декабря 2026
+
+Опубликованы на clinic.manath.site (82.22.6.140): профили, разделы about/patients,
+гинекология Капицкой, фото Хазиевой. Обновлены site/web и контент CMS транзакцией
+scripts/sync-december-review.ts; повторный preview пустой. CMS не перезапускалась.
+Услуги и документы до/после идентичны; 13 специалистов сохранены. Публичные
+browser-проверки 390/1440 px прошли. Полные сведения и остаток: docs/21-whatsapp-review.md.
+
+Backup: /opt/medic-demo/backups/20261214T103605Z.tar.gz; копия на Mac:
+~/.local/share/medic-demo/backups/review-20261214/20261214T103605Z.tar.gz.
+SHA256: 52cf27193a02136e784566dd6bd4fd7c72520c6f78d28b0b507e75513d0ded9d.
+Исходники/assets: /opt/medic-demo/backups/review-20261214/.
+Образы отката: medic-demo-site:pre-review-20261214, medic-demo-web:pre-review-20261214.
+После письма Hostkey о переустановке серверный ключ принят в отдельный known_hosts;
+вход выполнен прежним medic_corp_hostkey, парольный SSH отключён. Существующие
+файлы и контейнеры были на месте. Основной ~/.ssh/known_hosts не изменялся.
+
 ## Правки заказчика — 1 декабря 2026
 
 Опубликованы на https://clinic.manath.site по поручению Максима. Обновлены site/web,

@@ -65,7 +65,7 @@ function Directory() {
       </div>
       <div className="team-grid">{visible.map(doctor => <DoctorCard doctor={doctor} href={specialistHref(doctor.id, filter.id)} key={doctor.id} />)}</div>
       {!visible.length && <p>Специалистов в этом разделе пока нет. Позвоните в регистратуру, чтобы уточнить приём.</p>}
-      <div className="team-directory-end"><a className="text-link" href={clinic.informationUrl + '#team'}>Сотрудники клиники <ArrowUpRight /></a><a className="text-link" href={prodoctorov}>Отзывы о клинике на ПроДокторов <ArrowUpRight /></a></div>
+      <div className="team-directory-end"><a className="text-link" href={clinic.informationUrl + '#team'}>Специалисты <ArrowUpRight /></a><a className="text-link" href={prodoctorov}>Отзывы о клинике на ПроДокторов <ArrowUpRight /></a></div>
     </section>
   </>
 }
@@ -80,6 +80,8 @@ function Profile({ doctor }: { doctor: Doctor }) {
     appointment.current?.focus({ preventScroll: true })
   }, [])
   const direction = availableDirections.find(item => item.id === doctor.direction)
+  const isNurse = doctor.directions.includes('nursing')
+  const credentials = [...new Set([...doctor.education, ...doctor.accreditation])]
   const services = serviceCatalog.filter(service => service.doctorIds.includes(doctor.id)).map(service => {
     const prices = service.priceItems?.filter(p => !p.specialistId || p.specialistId === doctor.id)
     return { ...service, price: prices?.find(p => p.specialistId === doctor.id) || prices?.[0] || service.price }
@@ -92,20 +94,18 @@ function Profile({ doctor }: { doctor: Doctor }) {
         <h1>{doctor.name}<span>{doctor.given}</span></h1>
         <p className="team-role">{doctor.role}</p>
         {doctor.showDetail && <p>{doctor.detail}</p>}
-        <div className="team-profile-actions"><a className="button team-primary" href="#appointment">{doctor.available ? 'Запись к специалисту' : 'Связаться с клиникой'} <ArrowRight /></a><a className="text-link" href="#credentials">Квалификация <ArrowRight /></a></div>
+        {!isNurse && <div className="team-profile-actions"><a className="button team-primary" href="#appointment">{doctor.available ? 'Запись к специалисту' : 'Связаться с клиникой'} <ArrowRight /></a></div>}
       </div>
     </section>
     <div className="team-profile-grid">
       <div className="team-details">
-        <section className="team-panel">
+        {!isNurse && <section className="team-panel">
           <h2>С чем можно обратиться</h2>
           <ul className="team-topics">{doctor.topics.map(topic => <li key={topic}>{topic}</li>)}</ul>
-        </section>
+        </section>}
         <section className="team-panel" id="credentials">
-          <h2>Образование и квалификация</h2>
-          {doctor.education.length ? <ul className="team-credentials">{doctor.education.map(item => <li key={item}>{item}</li>)}</ul> : <p>Сведения уточняются у клиники.</p>}
-          <h3>Аккредитация и допуск к работе</h3>
-          {doctor.accreditation.length ? <ul className="team-credentials">{doctor.accreditation.map(item => <li key={item}>{item}</li>)}</ul> : <p>Сведения уточняются у клиники.</p>}
+          <h2>Образование и аккредитация</h2>
+          {credentials.length ? <ul className="team-credentials">{credentials.map(item => <li key={item}>{item}</li>)}</ul> : <p>Сведения уточняются у клиники.</p>}
         </section>
         {services.length > 0 && <section className="team-panel">
           <h2>Цена по направлениям</h2>

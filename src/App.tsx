@@ -7,7 +7,7 @@ import SiteHeader from './SiteHeader'
 import DirectionFan from './DirectionFan'
 import { LocationSection, ReviewsSection } from './ClinicTrust'
 import { FaqSection } from './FaqSection'
-import { asset, getClinic, getPrices, rubles, getSpecialists } from './data'
+import { asset, getClinic, getPrices, rubles, getHomeSpecialists } from './data'
 import { specialistHref, specialistsHref } from './specialist-links'
 import { media } from './media'
 import { siteContent } from './content'
@@ -18,10 +18,10 @@ gsap.registerPlugin(ScrollTrigger)
 
 export default function App() {
   const { enabled: accessible } = useAccessibility()
-  const clinic = getClinic(), prices = getPrices(), specialists = getSpecialists()
+  const clinic = getClinic(), prices = getPrices()
   const content = siteContent()
   const h = content?.homepage
-  const homeDoctors = specialists.filter(d => d.showOnHome).slice(0, 4)
+  const homeDoctors = getHomeSpecialists()
   const activeOffers = content?.promotions.filter(p => p.active) || []
   const root = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
@@ -96,7 +96,7 @@ export default function App() {
       </section>
 
       {homeDoctors.length > 0 && <section id="doctors" className="doctors-section section container">
-        <div className="section-heading" data-reveal><h2><span className="desktop-copy">За каждым решением —<br />конкретный человек.</span><span className="mobile-copy">Специалисты<br />клиники.</span></h2><p className="desktop-copy">Специалисты по репродуктивному здоровью<br className="desktop-break" /> и эмбриологии.</p></div>
+        <div className="section-heading" data-reveal><h2><span className="desktop-copy">За каждым решением —<br />конкретный человек</span><span className="mobile-copy">Специалисты<br />клиники</span></h2><p className="desktop-copy">Специалисты по репродуктивному здоровью<br className="desktop-break" /> и эмбриологии.</p></div>
         <ul className="doctor-grid">{homeDoctors.map(doctor => <li key={doctor.id} className="doctor-card" data-reveal><a style={{ display: 'block' }} href={specialistHref(doctor.id)} aria-label={`${doctor.name} ${doctor.given}, профиль специалиста`}><span className="doctor-photo">{doctor.image ? <img src={asset(doctor.image)} alt={`${doctor.name} ${doctor.given}`} width={450} height={675} loading="lazy" /> : <span className="doctor-placeholder">{doctor.name[0]}{doctor.given[0]}</span>}<span className="doctor-open"><ArrowUpRight /></span></span><h3>{doctor.name}<span>{doctor.given}</span></h3><p className="doctor-role">{doctor.role}</p><p className="doctor-detail">{doctor.detail}</p></a></li>)}</ul>
         <a className="text-link all-specialists" href={specialistsHref}>Все специалисты <ArrowUpRight /></a>
       </section>}

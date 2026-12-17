@@ -34,8 +34,18 @@ export const directions = [
   { id: 'andrology', name: 'Мужское здоровье', image: 'solovev.webp', note: 'Репродуктивное здоровье — общая история.', detail: 'Приём уролога и исследования мужского репродуктивного здоровья. Перечень обследований определяет специалист.', tag: 'Урология и диагностика' },
 ]
 
-export const specialists = catalog.doctors.map(d => ({ ...d, directions: [d.direction], showOnHome: !['nursing', 'oms'].includes(d.direction), available: !['nursing', 'oms'].includes(d.direction) }))
-export const getSpecialists = () => siteContent()?.doctors ?? specialists
+export const specialists = catalog.doctors.map(d => ({ ...d, directions: d.directions ?? [d.direction], showOnHome: !['nursing', 'oms'].includes(d.direction), available: !['nursing', 'oms'].includes(d.direction) }))
+const prioritySpecialistIds = ['ilchenko-maria-vladimirovna', 'solovev', 'kapitskaya', 'motina', 'zhiryaeva', 'kadyrova-alsu-usmanovna']
+export const getSpecialists = () => {
+  const doctors = siteContent()?.doctors ?? specialists
+  const byId = new Map(doctors.map(doctor => [doctor.id, doctor]))
+  const orderedIds = new Set([...prioritySpecialistIds, ...byId.keys()])
+  return [...orderedIds].flatMap(id => {
+    const doctor = byId.get(id)
+    return doctor ? [doctor] : []
+  })
+}
+export const getHomeSpecialists = () => getSpecialists().filter(doctor => prioritySpecialistIds.slice(0, 4).includes(doctor.id))
 
 export const prices = [
   { name: 'Первичный приём репродуктолога', note: 'Консультация акушера-гинеколога с УЗИ', amount: 4500, category: 'Репродуктология' },
